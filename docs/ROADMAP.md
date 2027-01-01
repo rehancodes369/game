@@ -6,3 +6,6 @@
 - M4: release and deployment.
 
 Architecture: browser entry in public/, simulation modules in src/, tests in tests/, assets under public/assets/ with license manifest. Engine selection deferred. No recovered branches existed before bootstrap. CI execution and browser rendering require verification.
+
+## M2 progress — v0.4.4
+Three.js WebGL now uses original procedural tangent-space normal maps for city and motorway asphalt, grass, plaster and concrete. Albedo and linear normal data share the same height field and UV transforms. The 2D fallback is unchanged. Six local tests passed. Software WebGL smoke test passed for day and sunset, paint selection, Drive, acceleration input and garage return. Physical GPU performance and mobile devices remain unverified.
