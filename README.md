@@ -1,8 +1,2 @@
-# Game
-
-Browser-based game project. Game concept and engine are pending owner confirmation.
-
-## Development
-Provisional engine-neutral browser shell: Node.js 22+, `npm test`, `npm start` (local port 8080). No external dependencies initially. See AGENTS.md and docs/ROADMAP.md.
-
-No gameplay decisions have been made. GitHub is the source of truth.
+# Lahore driving game
+Vehicle-only browser driving prototype. Run `npm start` and visit http://127.0.0.1:8080. Internet access required for pinned Three.js CDN module. `npm test` runs smoke and physics tests. WASD/arrows, R reset, two generic vehicle presets. Fictional geometry and primitive models only; no real DHA data or collisions yet. See docs/GAME_DESIGN.md.

@@ -1,0 +1,3 @@
+export const cars={local:{max:40,accel:4,brake:9},sport:{max:85,accel:9,brake:13}};
+export const initial=()=>({x:-3,z:0,heading:0,speed:0});
+export function step(s,input,dt,car=cars.local){dt=Math.max(0,Math.min(dt,.05));let speed=Math.max(0,Math.min(car.max,s.speed+(input.up?car.accel:0)*dt-(input.down?car.brake:0)*dt-(input.up?0:.6)*dt));let heading=s.heading+((input.right?1:0)-(input.left?1:0))*Math.min(speed/8,1)*.65*dt;return {speed,heading,x:s.x+Math.sin(heading)*speed*dt,z:s.z+Math.cos(heading)*speed*dt};}
