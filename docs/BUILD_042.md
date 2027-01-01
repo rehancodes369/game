@@ -1,0 +1,2 @@
+# 0.4.2
+Reproduced startup failure: WebGL context unavailable disables original Drive button. Boot now shows explicit mode, provides six native-independent paint swatches and uses a standalone Canvas 2D compatibility renderer when WebGL fails, keeping 3D as primary mode. Compatibility mode is intentionally simplified, not a replacement for realistic 3D. Browser test pending.
