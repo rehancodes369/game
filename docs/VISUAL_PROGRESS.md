@@ -1,0 +1,2 @@
+# v0.2 visual pass
+Original procedural curved car meshes, cylindrical wheels, glass, lamps, asphalt texture, detailed house facades, vegetation and moving shadow light. Still stylized procedural assets, not photorealistic or real DHA geometry. Browser visual inspection pending. Next: licensed GLB vehicles and architectural assets, actual map data and performance profiling.
