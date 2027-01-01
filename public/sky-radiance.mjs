@@ -1,8 +1,8 @@
 // Original procedural HDR equirectangular sky radiance. Values are linear light, not sRGB.
 export const LIGHT_PROFILES = Object.freeze({
- day: {direction:[-0.48,0.75,0.45], zenith:[.16,.37,.78], horizon:[.84,1.02,1.16], ground:[.15,.19,.13], cloud:[1.15,1.22,1.26], emitter:[34,29,21], halo:[1.8,1.4,.9], sunColor:0xffe7c3, sunIntensity:2.1, fill:.22, exposure:1.02, fog:0xb7c3c9, environment:1.05},
- sunset: {direction:[-.86,.20,.47], zenith:[.075,.17,.39], horizon:[1.16,.45,.18], ground:[.084,.073,.061], cloud:[1.15,.52,.25], emitter:[31,13,4.4], halo:[2.2,.76,.22], sunColor:0xffad68, sunIntensity:1.6, fill:.13, exposure:1.02, fog:0xb58c75, environment:1.0},
- night: {direction:[.40,.63,-.66], zenith:[.012,.028,.071], horizon:[.047,.070,.12], ground:[.019,.025,.035], cloud:[.044,.061,.094], emitter:[3.8,4.4,5.6], halo:[.045,.065,.12], sunColor:0xa9c9ff, sunIntensity:.19, fill:.07, exposure:1.10, fog:0x283a56, environment:.9}
+ day: {direction:[-0.48,0.75,0.45], zenith:[.16,.37,.78], horizon:[.84,1.02,1.16], ground:[.15,.19,.13], cloud:[1.15,1.22,1.26], emitter:[34,29,21], halo:[1.8,1.4,.9], sunColor:0xffe7c3, sunIntensity:2.85, skyColor:0xbad9ff, bounceColor:0xc0aa86, fill:.78, exposure:1.02, fog:0xb7c3c9, environment:1.05},
+ sunset: {direction:[-.86,.20,.47], zenith:[.075,.17,.39], horizon:[1.16,.45,.18], ground:[.084,.073,.061], cloud:[1.15,.52,.25], emitter:[31,13,4.4], halo:[2.2,.76,.22], sunColor:0xffad68, sunIntensity:2.12, skyColor:0xb9c4ff, bounceColor:0xf3a16e, fill:.52, exposure:1.02, fog:0xb58c75, environment:1.0},
+ night: {direction:[.40,.63,-.66], zenith:[.012,.028,.071], horizon:[.047,.070,.12], ground:[.019,.025,.035], cloud:[.044,.061,.094], emitter:[3.8,4.4,5.6], halo:[.045,.065,.12], sunColor:0xa9c9ff, sunIntensity:.32, skyColor:0x91baff, bounceColor:0x566786, fill:.19, exposure:1.10, fog:0x283a56, environment:.9}
 });
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
