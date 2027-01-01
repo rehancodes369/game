@@ -41,7 +41,7 @@ function contactShadow(group,kind,x=0,z=0){
   const patch=decals.get(kind).clone();
   patch.position.set(x,y,z);group.add(patch);
 }
-export function batchStaticWorld(scene){const groups=new Map();for(const o of [...scene.children]){if(!o.isMesh)continue;const key=[o.geometry.uuid,o.material.uuid,o.castShadow,o.receiveShadow].join(':');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o);}for(const group of groups.values()){if(group.length<3)continue;const first=group[0],batch=new T.InstancedMesh(first.geometry,first.material,group.length);batch.castShadow=first.castShadow;batch.receiveShadow=first.receiveShadow;for(let i=0;i<group.length;i++){const o=group[i];o.updateMatrix();batch.setMatrixAt(i,o.matrix);scene.remove(o);}batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();scene.add(batch);}}
+export function batchStaticWorld(scene){const groups=new Map();for(const o of [...scene.children]){if(!o.isMesh)continue;const key=[o.geometry.uuid,o.material.uuid,o.castShadow,o.receiveShadow,Math.floor(o.position.z/112)].join(':');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o);}for(const group of groups.values()){if(group.length<3)continue;const first=group[0],batch=new T.InstancedMesh(first.geometry,first.material,group.length);batch.castShadow=first.castShadow;batch.receiveShadow=first.receiveShadow;for(let i=0;i<group.length;i++){const o=group[i];o.updateMatrix();batch.setMatrixAt(i,o.matrix);scene.remove(o);}batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();scene.add(batch);}}
 
 export function car(p,sport){
  const g=new T.Group();p.add(g);g.visible=false;
@@ -54,6 +54,17 @@ export function applyBodyKit(model,sport,enabled){
 }
 import {surface} from './surfaces.mjs?v=045';
 const tiles=new Map();
+const pbrCache=new Map();
+function pbr(kind){
+ if(!pbrCache.has(kind)){
+ const file=kind==='asphalt'?'Asphalt001_2K-JPG.zip':'Grass001_1K-JPG.zip';
+ pbrCache.set(kind,Promise.all([import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js'),fetch('./'+file).then(r=>{if(!r.ok)throw Error(file+' '+r.status);return r.arrayBuffer();})]).then(async ([zip,buf])=>{
+ const files=zip.unzipSync(new Uint8Array(buf),{filter:f=>/(Color|NormalGL|Roughness)\.jpg$/i.test(f.name)});
+ const result={};for(const [name,bytes] of Object.entries(files)){const key=/NormalGL/i.test(name)?'normalMap':/Roughness/i.test(name)?'roughnessMap':'map';const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));try{result[key]=await new T.TextureLoader().loadAsync(url);}finally{URL.revokeObjectURL(url);}}
+ if(!result.map||!result.normalMap||!result.roughnessMap)throw Error('Missing PBR maps '+file);return result;
+ }).catch(e=>{pbrCache.delete(kind);throw e;}));
+ }return pbrCache.get(kind);
+}
 function textured(kind,u,v,strength,roughness,tint=0xffffff){
   if(!tiles.has(kind)) tiles.set(kind,surface(kind));
   const {color,normal,n}=tiles.get(kind);
@@ -74,11 +85,12 @@ function textured(kind,u,v,strength,roughness,tint=0xffffff){
   m.normalMap=texture(normal,T.NoColorSpace);
   m.normalMapType=T.TangentSpaceNormalMap;
   m.normalScale.setScalar(strength);
+  if(kind==='asphalt'||kind==='grass')pbr(kind).then(maps=>{for(const [key,source] of Object.entries(maps)){const t=source.clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(u,v);t.anisotropy=4;t.colorSpace=key==='map'?T.SRGBColorSpace:T.NoColorSpace;t.needsUpdate=true;m[key]?.dispose();m[key]=t;}m.roughness=1;m.normalScale.setScalar(kind==='grass'?.55:.45);m.needsUpdate=true;}).catch(e=>console.warn('PBR fallback',kind,e));
   return m;
 }
 function asphaltMaterial(rx,ry){return textured('asphalt',rx*2,ry*2,.34,.88);}
 // Layered irregular crowns, with deterministic geometry shared across trees.
-const foliageGeo=new T.IcosahedronGeometry(1.0,3);
+const foliageGeo=new T.IcosahedronGeometry(1.0,2);
 const fp=foliageGeo.attributes.position;
 for(let i=0;i<fp.count;i++){const x=fp.getX(i),y=fp.getY(i),z=fp.getZ(i);const k=1+.13*Math.sin(x*17+y*11)*Math.cos(z*19-y*7)+.08*Math.sin(z*31+x*13);fp.setXYZ(i,x*k,y*k,z*k);}
 foliageGeo.computeVertexNormals();
@@ -86,7 +98,7 @@ const branchGeo=new T.CylinderGeometry(.045,.10,1,8);
 function roadsideTree(scene,x,z,wood,leaf,leaf2){
  mesh(scene,trunkGeo,wood,x,1.75,z);
  for(let i=0;i<6;i++){const a=i*2.39996;const v=new T.Vector3(Math.cos(a)*.85,1.15,Math.sin(a)*.85);const b=mesh(scene,branchGeo,wood,x+v.x*.5,2.65+v.y*.5,z+v.z*.5);b.scale.y=v.length();b.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());}
- for(let i=0;i<18;i++){const a=i*2.39996,rad=i<12?1.12:.48;const o=mesh(scene,foliageGeo,i%3?leaf:leaf2,x+Math.cos(a)*rad,3.5+(i%5)*.35,z+Math.sin(a)*rad);o.scale.set(.78,1.0,.82);}
+ for(let i=0;i<18;i++){const a=i*2.39996,rad=i<12?1.12:.48;const o=mesh(scene,foliageGeo,i%3?leaf:leaf2,x+Math.cos(a)*rad,3.5+(i%5)*.35,z+Math.sin(a)*rad);o.scale.set(.78,1.0,.82);o.castShadow=i<6;}
 }
 const trunkGeo=new T.CylinderGeometry(.14,.22,3.5,12);
 export function world(scene){const asphalt=asphaltMaterial(4,1500);const grass=textured('grass',500,1500,1.4,.95),curb=textured('concrete',2,18,.68,.84),stepMat=textured('concrete',1,3,.68,.84),white=mat(0xece5d3),dark=mat(0x34444b),wood=mat(0x705039),leaf=mat(0x476a36),leaf2=mat(0x6c863d);cube(scene,2000,.2,6000,grass,0,-.2,1500).castShadow=false;cube(scene,16,.12,6000,asphalt,0,0,1500).castShadow=false;const wallMats=[0xd8cbb4,0xc3b7a3,0xe0d9ca].map(c=>textured('plaster',3,2,.49,.91,c));for(let z=-300;z<4500;z+=12){cube(scene,.13,.02,5,white,0,.08,z);for(const s of [-1,1])cube(scene,.13,.02,12,white,s*7.4,.08,z);}for(let z=-240;z<900;z+=28)for(const s of [-1,1]){const x=s*22;
