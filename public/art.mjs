@@ -1,9 +1,10 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {GLTFLoader} from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js?external=three';
-const loader=new GLTFLoader(), assetCache=new Map();
+const assetCache=new Map();
+let loaderPromise;
+function getLoader(){return loaderPromise??=import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js').then(({GLTFLoader})=>new GLTFLoader());}
 function attachRealCar(model,sport){
  const url=sport?'./bmw_m4_gt3.glb':'./suzuki_alto_works_ha36s.glb';
- if(!assetCache.has(url))assetCache.set(url,loader.loadAsync(url).catch(e=>{assetCache.delete(url);throw e;}));
+ if(!assetCache.has(url))assetCache.set(url,getLoader().then(loader=>loader.loadAsync(url)).catch(e=>{assetCache.delete(url);throw e;}));
  assetCache.get(url).then(asset=>{
  const root=asset.scene.clone(true);root.rotation.y=sport?0:Math.PI;root.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(root),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
