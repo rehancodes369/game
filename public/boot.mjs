@@ -7,10 +7,10 @@ function status(message){$('status').hidden=false;$('status').textContent=messag
 window.addEventListener('error',e=>status('Game error: '+e.message));window.addEventListener('unhandledrejection',e=>status('Game error: '+String(e.reason)));
 try{
  if(new URLSearchParams(location.search).get('mode')==='compat')throw new Error('Compatibility mode requested');
- await import('./game.mjs?v=045');
+ await import('./game.mjs?v=046');
 }catch(error){
  console.warn('3D startup unavailable:',error);
  status('3D unavailable. Starting compatibility mode…');
- try{const {startFallback}=await import('./compat.mjs?v=045');startFallback();}
+ try{const {startFallback}=await import('./compat.mjs?v=046');startFallback();}
  catch(fallbackError){status('Unable to start: '+fallbackError.message);}
 }

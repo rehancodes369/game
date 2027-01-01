@@ -12,3 +12,6 @@ Three.js WebGL now uses original procedural tangent-space normal maps for city a
 
 ## M2 — v0.4.5
 Added original procedural contact decals at wheels, underbodies, tree bases and house foundations. Tuned directional light and hemisphere sky/ground colors per HDR profile. Shadow projection snaps in light space with quality-adjusted PCF radius. Eight tests passed locally and High software WebGL checks covered day, night, sunset, paint, Drive and return. No changes to flat 2D fallback or physics. Contact decals assume flat ground. Hardware performance remains unmeasured.
+
+## M2 — v0.4.6
+Added selectable original procedural Alto-inspired and M4 GT3-inspired 3D body kits, with stock toggle and shared paint. No licensed OEM models. Compatibility renderer does not support kits. Browser visual checks pending.

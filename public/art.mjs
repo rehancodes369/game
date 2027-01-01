@@ -26,6 +26,38 @@ export function batchStaticWorld(scene){const groups=new Map();for(const o of [.
 
 function shell(p,rings,m){const v=[],idx=[];const n=32;for(const [z,w,y,h] of rings)for(let i=0;i<n;i++){const a=i/n*Math.PI*2;v.push(Math.cos(a)*w,y+Math.sin(a)*h,z);}for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;idx.push(a,b,a+n,b,b+n,a+n);}for(const j of [0,rings.length-1]){const [z,w,y]=rings[j];const center=v.length/3;v.push(0,y,z);for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;idx.push(center,j===0?b:a,j===0?a:b);}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();m.side=T.DoubleSide;return mesh(p,g,m,0,0,0);}
 export function car(p,sport){const g=new T.Group();p.add(g);contactShadow(g,sport?'sport':'local');const paint=paintMaterial(sport?0xdca32a:0xe5e8e9),glass=new T.MeshPhysicalMaterial({color:0x233a48,roughness:.15,metalness:.12,clearcoat:1,envMapIntensity:1.1}),rubber=mat(0x17191a,.96),chrome=mat(0xaeb7bf,.21,.82);const L=sport?2.15:1.8; shell(g,[[-L,.55,.55,.16],[-L+.15,.88,.62,.29],[-.9,.94,.65,.33],[.8,.94,.65,.32],[L-.15,.85,.57,.25],[L,.55,.53,.12]],paint);shell(g,[[-1.25,.65,.85,.06],[-.7,.74,sport?1.05:1.2,sport?.27:.43],[.35,.73,sport?1.08:1.2,sport?.27:.43],[1.05,.58,.85,.05]],glass);const wheels=[];for(const x of [-.91,.91])for(const z of [-1.18,1.18]){const w=new T.Group();w.position.set(x,.34,z);g.add(w);const tire=mesh(w,new T.CylinderGeometry(.34,.34,.24,32),rubber,0,0,0);tire.rotation.z=Math.PI/2;const rim=mesh(w,new T.CylinderGeometry(.23,.23,.25,24),chrome,0,0,0);rim.rotation.z=Math.PI/2;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const spoke=cube(w,.27,.045,.2,rubber,0,Math.cos(a)*.10,Math.sin(a)*.10);spoke.rotation.x=a;}wheels.push(w);}for(const x of [-.61,.61]){cube(g,.45,.12,.09,mat(0xe52620,.25),x,.65,-L+.015);cube(g,.43,.11,.09,mat(0xf5f5dd,.2),x,.62,L-.015);const mirror=mesh(g,new T.SphereGeometry(.13,12,8),paint,x*1.65,1.02,.45);mirror.scale.set(1,.6,1.4);}cube(g,.48,.15,.06,mat(0xecece2),0,.45,-L);return {g,wheels,paint};}
+
+export function applyBodyKit(model,sport,enabled){
+ if(model.kit){model.g.remove(model.kit);model.kit.traverse(o=>{if(o.isMesh)o.geometry.dispose();});model.kit=null;}
+ for(const w of model.wheels)w.position.x=Math.sign(w.position.x)*.91;
+ if(!enabled)return;
+ const p=new T.Group();model.g.add(p);model.kit=p;
+ const paint=model.paint, black=mat(0x15191d,.38,.35), grille=mat(0x080b0e,.65), L=sport?2.15:1.8;
+ const part=(w,h,d,m,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+ if(sport){
+ shell(p,[[L-.32,.99,.42,.20],[L,.99,.39,.19],[L+.16,.89,.36,.12]],paint);
+ part(2.05,.065,.48,black,0,.19,L-.03);
+ for(const x of [-.48,.48]){part(.48,.34,.08,grille,x,.46,L+.15);for(let i=0;i<4;i++)part(.025,.31,.035,black,x-.17+i*.11,.46,L+.20);}
+ for(const sign of [-1,1]){
+ part(.23,.12,2.1,black,sign*1.01,.25,0);
+ for(const z of [-1.18,1.18]){const a=mesh(p,new T.TorusGeometry(.43,.085,10,32,Math.PI),paint,sign*1.02,.34,z);a.rotation.y=Math.PI/2;}
+ part(.11,.55,.13,black,sign*.58,1.02,-L+.25);
+ part(.06,.22,.36,black,sign*1.02,1.35,-L+.22);
+ }
+ part(2.12,.075,.36,black,0,1.39,-L+.22);
+ part(1.75,.12,.35,black,0,.25,-L);
+ for(let i=-3;i<=3;i++)part(.045,.18,.38,black,i*.23,.24,-L-.03);
+ for(const w of model.wheels)w.position.x=Math.sign(w.position.x)*1.04;
+ }else{
+ shell(p,[[L-.25,.86,.55,.26],[L,.84,.56,.24],[L+.10,.72,.53,.20]],paint);
+ part(.93,.24,.06,grille,0,.48,L+.105);
+ for(let i=0;i<3;i++)part(.89,.025,.04,black,0,.41+i*.07,L+.15);
+ for(const sign of [-1,1]){part(.28,.25,.075,black,sign*.62,.65,L+.10);part(.20,.13,.085,mat(0xfff4dc,.2),sign*.62,.69,L+.15);part(.10,.15,2.05,paint,sign*.91,.28,0);part(.16,.35,.07,mat(0xb51d25,.24),sign*.69,.69,-L-.04);}
+ part(1.43,.12,.20,paint,0,.36,-L-.04);
+ part(.55,.12,.075,black,0,.52,-L-.15);
+ }
+}
+
 import {surface} from './surfaces.mjs?v=045';
 const tiles=new Map();
 function textured(kind,u,v,strength,roughness,tint=0xffffff){
