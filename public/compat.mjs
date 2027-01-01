@@ -7,11 +7,11 @@ export function startFallback(){
  let state=initial(), driving=false, last=performance.now(), view=0, traffic=[], route='city';
  const keys=new Set(), paint=$('paint'), car=$('car');
  function spawn(){route=$('route').value;state=initial();if(route==='highway')state.z=1000;}
- function selectCar(){ $('name').textContent=car.value==='sport'?'Sports coupe':'City hatchback';$('spec').textContent=car.value==='sport'?'306 km/h · Performance class':'144 km/h · City class';}
+ function selectCar(){ $('kit').options[1].text=car.value==='sport'?'BMW M4 GT3 inspired':'Suzuki Alto inspired'; $('name').textContent=car.value==='sport'?'Sports coupe':'City hatchback';$('spec').textContent=car.value==='sport'?'306 km/h · Performance class':'144 km/h · City class';}
  function openGarage(){driving=false;keys.clear();$('garage').hidden=false;$('hud').hidden=true;$('status').hidden=false;$('status').textContent='Compatibility mode — WebGL unavailable';}
  function start(){spawn();traffic=Array.from({length:Number($('traffic').value)},(_,i)=>({x:i%2?4:-4,z:state.z+42+i*26,dir:i%2?1:-1,c:['#aaa','#42678e','#9b253b'][i%3]}));driving=true;keys.clear();$('garage').hidden=true;$('hud').hidden=false;$('status').hidden=true;$('location').textContent=$('route').selectedOptions[0].text+' · Compatibility';canvas.focus();}
  canvas.tabIndex=0;
- $('drive').onclick=start;$('menu').onclick=openGarage;$('route').onchange=spawn;car.onchange=selectCar;
+ $('drive').onclick=start;$('menu').onclick=openGarage;$('route').onchange=spawn;car.onchange=selectCar;$('kit').onchange=selectCar;$('kit').disabled=true;$('kit').title='3D body kits require WebGL';
  addEventListener('keydown',e=>{if(!driving)return;if(e.key==='Escape'){openGarage();return;}const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)){e.preventDefault();keys.add(k);}if(k==='r')start();if(k==='c'&&!e.repeat)view=(view+1)%2;});
  addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
