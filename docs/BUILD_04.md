@@ -1,0 +1,2 @@
+# v0.4
+Garage with rotating 3D preview, paint, route, time, graphics and traffic settings; free-drive HUD, traffic vehicles and a straight divided motorway test. Original procedural models remain; no licensed detailed GLB cars or actual DHA geographic data. Traffic has no collision or pathfinding. Browser verification pending.
