@@ -1,4 +1,1 @@
-import {test} from 'node:test';
-import assert from 'node:assert/strict';
-import {createApp} from '../scripts/server.mjs';
-test('browser shell and unknown route',async()=>{const server=createApp();await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const url=`http://127.0.0.1:${server.address().port}`;const response=await fetch(url);assert.equal(response.status,200);assert.match(await response.text(),/Gameplay concept pending/);assert.equal((await fetch(url+'/missing')).status,404);}finally{await new Promise(r=>server.close(r));}});
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createApp} from '../scripts/server.mjs';test('shell and modules',async()=>{const s=createApp();await new Promise(r=>s.listen(0,'127.0.0.1',r));try{const u='http://127.0.0.1:'+s.address().port;assert.match(await (await fetch(u)).text(),/LAHORE/);assert.equal((await fetch(u+'/game.mjs')).status,200);assert.equal((await fetch(u+'/missing')).status,404);}finally{await new Promise(r=>s.close(r));}});

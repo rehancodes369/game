@@ -1,0 +1,2 @@
+# Lahore
+Vehicle-only open-world driving inspired by Forza Horizon, with original assets and identity. DHA Lahore is the primary map; Lahore–Karachi highway corridor is secondary. Local hatchbacks, sedans and SUVs alongside high-end sports cars. No exiting vehicles in initial release. Left-hand traffic. Use licensed geographic data and assets; verify motorway alignment and incomplete sections. First prototype uses fictional geometry, not surveyed DHA. Later import road graph, stream tiles, add traffic, vehicle physics, audio and racing. Desktop keyboard first.
