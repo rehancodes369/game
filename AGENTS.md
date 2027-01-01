@@ -1,0 +1,2 @@
+# Development rules
+Recover repository state and roadmap before edits. Preserve existing work. Ask for concept before major gameplay choices. Use feature branches and PRs after bootstrap; never force push. Run tests, inspect browser visuals when available, report untested items. Keep simulation, rendering, input, audio and persistence separate. Use licensed assets only; record provenance. Read relevant skills under .agents/skills. Update roadmap and commit verified work. Never commit secrets.
