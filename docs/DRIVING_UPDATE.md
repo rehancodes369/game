@@ -1,0 +1,2 @@
+# v0.3
+Corrected camera-relative steering: camera faces +Z so screen left is +X. Added reverse, handbrake, speed-dependent steering, camera smoothing and three camera distances. Spawn moved to left lane. Automated tests cover directional movement. Browser verification pending.
