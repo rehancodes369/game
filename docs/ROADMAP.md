@@ -9,3 +9,6 @@ Architecture: browser entry in public/, simulation modules in src/, tests in tes
 
 ## M2 progress — v0.4.4
 Three.js WebGL now uses original procedural tangent-space normal maps for city and motorway asphalt, grass, plaster and concrete. Albedo and linear normal data share the same height field and UV transforms. The 2D fallback is unchanged. Six local tests passed. Software WebGL smoke test passed for day and sunset, paint selection, Drive, acceleration input and garage return. Physical GPU performance and mobile devices remain unverified.
+
+## M2 — v0.4.5
+Added original procedural contact decals at wheels, underbodies, tree bases and house foundations. Tuned directional light and hemisphere sky/ground colors per HDR profile. Shadow projection snaps in light space with quality-adjusted PCF radius. Eight tests passed locally and High software WebGL checks covered day, night, sunset, paint, Drive and return. No changes to flat 2D fallback or physics. Contact decals assume flat ground. Hardware performance remains unmeasured.
