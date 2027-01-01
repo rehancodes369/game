@@ -1,6 +1,6 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {car,world,motorway,batchStaticWorld,applyBodyKit} from './art.mjs?v=049';
-import {createLighting} from './lighting.mjs?v=045';
+import {createLighting} from './lighting.mjs?v=050';
 import {cars,initial,step} from './physics.mjs?v=045';
 const canvas=document.querySelector('#view'),renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});const scene=new T.Scene();scene.fog=new T.Fog(0xb7c3c9,80,450);const camera=new T.PerspectiveCamera(65,1,.1,700);const fill=new T.HemisphereLight(0xffffff,0x65704b,.22);scene.add(fill);const sun=new T.DirectionalLight(0xffe7c3,2.1);scene.add(sun,sun.target);const lighting=createLighting(renderer,scene,sun,fill);lighting.quality(document.querySelector('#quality').value);lighting.setMode(document.querySelector('#time').value);lighting.follow(3,0);
 world(scene);motorway(scene);batchStaticWorld(scene);let model=car(scene,false),vehicle=model.g;
