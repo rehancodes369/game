@@ -10,13 +10,33 @@ export function batchStaticWorld(scene){const groups=new Map();for(const o of [.
 
 function shell(p,rings,m){const v=[],idx=[];const n=32;for(const [z,w,y,h] of rings)for(let i=0;i<n;i++){const a=i/n*Math.PI*2;v.push(Math.cos(a)*w,y+Math.sin(a)*h,z);}for(let j=0;j<rings.length-1;j++)for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;idx.push(a,b,a+n,b,b+n,a+n);}for(const j of [0,rings.length-1]){const [z,w,y]=rings[j];const center=v.length/3;v.push(0,y,z);for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;idx.push(center,j===0?b:a,j===0?a:b);}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();m.side=T.DoubleSide;return mesh(p,g,m,0,0,0);}
 export function car(p,sport){const g=new T.Group();p.add(g);contactShadow(g);const paint=paintMaterial(sport?0xdca32a:0xe5e8e9),glass=new T.MeshPhysicalMaterial({color:0x233a48,roughness:.15,metalness:.12,clearcoat:1,envMapIntensity:1.1}),rubber=mat(0x17191a,.96),chrome=mat(0xaeb7bf,.21,.82);const L=sport?2.15:1.8; shell(g,[[-L,.55,.55,.16],[-L+.15,.88,.62,.29],[-.9,.94,.65,.33],[.8,.94,.65,.32],[L-.15,.85,.57,.25],[L,.55,.53,.12]],paint);shell(g,[[-1.25,.65,.85,.06],[-.7,.74,sport?1.05:1.2,sport?.27:.43],[.35,.73,sport?1.08:1.2,sport?.27:.43],[1.05,.58,.85,.05]],glass);const wheels=[];for(const x of [-.91,.91])for(const z of [-1.18,1.18]){const w=new T.Group();w.position.set(x,.34,z);g.add(w);const tire=mesh(w,new T.CylinderGeometry(.34,.34,.24,32),rubber,0,0,0);tire.rotation.z=Math.PI/2;const rim=mesh(w,new T.CylinderGeometry(.23,.23,.25,24),chrome,0,0,0);rim.rotation.z=Math.PI/2;for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const spoke=cube(w,.27,.045,.2,rubber,0,Math.cos(a)*.10,Math.sin(a)*.10);spoke.rotation.x=a;}wheels.push(w);}for(const x of [-.61,.61]){cube(g,.45,.12,.09,mat(0xe52620,.25),x,.65,-L+.015);cube(g,.43,.11,.09,mat(0xf5f5dd,.2),x,.62,L-.015);const mirror=mesh(g,new T.SphereGeometry(.13,12,8),paint,x*1.65,1.02,.45);mirror.scale.set(1,.6,1.4);}cube(g,.48,.15,.06,mat(0xecece2),0,.45,-L);return {g,wheels,paint};}
-// Small repeatable, original material textures. Separate linear bump maps from sRGB albedo.
-function surfaceTexture(kind,rx,ry,bump=false){const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),img=ctx.createImageData(128,128);let seed=kind==='grass'?78:42;
- for(let y=0;y<128;y++)for(let x=0;x<128;x++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const grain=(seed>>>24)/255-.5;const t=grain*.75+.16*Math.sin(x*.42)*Math.cos(y*.51)+.09*Math.sin(x*.14+y*.19);const palette=kind==='grass'?[112,128,75]:kind==='plaster'?[210,207,197]:[83,85,87];const i=(y*128+x)*4;for(let k=0;k<3;k++)img.data[i+k]=Math.max(0,Math.min(255,(bump?128:palette[k])+t*(bump?155:kind==='grass'?60:28)));img.data[i+3]=255;}ctx.putImageData(img,0,0);
- const tex=new T.CanvasTexture(c);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(rx,ry);tex.colorSpace=bump?T.NoColorSpace:T.SRGBColorSpace;tex.anisotropy=4;return tex;}
-function asphaltMaterial(rx,ry){const m=mat(0xffffff,.91);m.map=surfaceTexture('asphalt',rx,ry);m.bumpMap=surfaceTexture('asphalt',rx,ry,true);m.bumpScale=.009;return m;}
+import {surface} from './surfaces.mjs?v=044';
+const tiles=new Map();
+function textured(kind,u,v,strength,roughness,tint=0xffffff){
+  if(!tiles.has(kind)) tiles.set(kind,surface(kind));
+  const {color,normal,n}=tiles.get(kind);
+  function texture(bytes,space){
+    const t=new T.DataTexture(bytes,n,n);
+    t.wrapS=t.wrapT=T.RepeatWrapping;
+    t.repeat.set(u,v);
+    t.generateMipmaps=true;
+    t.minFilter=T.LinearMipmapLinearFilter;
+    t.magFilter=T.LinearFilter;
+    t.anisotropy=4;
+    t.colorSpace=space;
+    t.needsUpdate=true;
+    return t;
+  }
+  const m=mat(tint,roughness);
+  m.map=texture(color,T.SRGBColorSpace);
+  m.normalMap=texture(normal,T.NoColorSpace);
+  m.normalMapType=T.TangentSpaceNormalMap;
+  m.normalScale.setScalar(strength);
+  return m;
+}
+function asphaltMaterial(rx,ry){return textured('asphalt',rx,ry,1.12,.81);}
 const foliageGeo=new T.IcosahedronGeometry(1.65,2);
 const trunkGeo=new T.CylinderGeometry(.14,.22,3.5,12);
-export function world(scene){const asphalt=asphaltMaterial(4,1500);const grass=mat(0xffffff),curb=mat(0xbdb6a7),white=mat(0xece5d3),dark=mat(0x34444b),wood=mat(0x705039),leaf=mat(0x476a36),leaf2=mat(0x6c863d);grass.map=surfaceTexture('grass',500,1500);grass.bumpMap=surfaceTexture('grass',500,1500,true);grass.bumpScale=.018;cube(scene,2000,.2,6000,grass,0,-.2,1500).castShadow=false;cube(scene,16,.12,6000,asphalt,0,0,1500).castShadow=false;const wallMats=[0xd8cbb4,0xc3b7a3,0xe0d9ca].map(c=>{const m=mat(c,.91);m.bumpMap=surfaceTexture('plaster',3,3,true);m.bumpScale=.014;return m;});for(let z=-300;z<1500;z+=12){cube(scene,.13,.02,5,white,0,.08,z);for(const s of [-1,1])cube(scene,.13,.02,12,white,s*7.4,.08,z);}for(let z=-240;z<900;z+=28)for(const s of [-1,1]){const x=s*22;cube(scene,3,.22,27,curb,s*10,.08,z);const wall=wallMats[Math.abs(Math.round(z/28))%3];cube(scene,12,5.8,16,wall,x,2.9,z);cube(scene,12.5,.25,16.5,white,x,5.9,z);cube(scene,5,3.2,7,wall,x+s*2,7.2,z);for(const dz of [-5,0,5])for(const y of [1.8,4.3]){cube(scene,.12,1.4,2.4,dark,x-s*6.05,y,z+dz);cube(scene,.18,.12,2.6,white,x-s*6.1,y-.75,z+dz);}cube(scene,.15,2.4,2.1,wood,x-s*6.12,1.2,z);cube(scene,1.4,.25,4,curb,x-s*6.7,.15,z);cube(scene,.3,1.2,10,wall,s*14,.6,z-7);const trunk=mesh(scene,trunkGeo,wood,s*12,1.75,z+9);for(let i=0;i<3;i++){const o=mesh(scene,foliageGeo,i%2?leaf:leaf2,s*12+(i-1)*.6,3.7+i*.35,z+9);o.scale.y=1.15;}if(Math.round(z/28)%2===0){mesh(scene,new T.CylinderGeometry(.07,.1,6,8),dark,s*8.8,3,z);cube(scene,1.2,.13,.3,dark,s*8.4,6,z);}}}
+export function world(scene){const asphalt=asphaltMaterial(4,1500);const grass=textured('grass',500,1500,1.4,.95),curb=textured('concrete',2,18,.68,.84),stepMat=textured('concrete',1,3,.68,.84),white=mat(0xece5d3),dark=mat(0x34444b),wood=mat(0x705039),leaf=mat(0x476a36),leaf2=mat(0x6c863d);cube(scene,2000,.2,6000,grass,0,-.2,1500).castShadow=false;cube(scene,16,.12,6000,asphalt,0,0,1500).castShadow=false;const wallMats=[0xd8cbb4,0xc3b7a3,0xe0d9ca].map(c=>textured('plaster',3,2,.49,.91,c));for(let z=-300;z<1500;z+=12){cube(scene,.13,.02,5,white,0,.08,z);for(const s of [-1,1])cube(scene,.13,.02,12,white,s*7.4,.08,z);}for(let z=-240;z<900;z+=28)for(const s of [-1,1]){const x=s*22;cube(scene,3,.22,27,curb,s*10,.08,z);const wall=wallMats[Math.abs(Math.round(z/28))%3];cube(scene,12,5.8,16,wall,x,2.9,z);cube(scene,12.5,.25,16.5,white,x,5.9,z);cube(scene,5,3.2,7,wall,x+s*2,7.2,z);for(const dz of [-5,0,5])for(const y of [1.8,4.3]){cube(scene,.12,1.4,2.4,dark,x-s*6.05,y,z+dz);cube(scene,.18,.12,2.6,white,x-s*6.1,y-.75,z+dz);}cube(scene,.15,2.4,2.1,wood,x-s*6.12,1.2,z);cube(scene,1.4,.25,4,stepMat,x-s*6.7,.15,z);cube(scene,.3,1.2,10,wall,s*14,.6,z-7);const trunk=mesh(scene,trunkGeo,wood,s*12,1.75,z+9);for(let i=0;i<3;i++){const o=mesh(scene,foliageGeo,i%2?leaf:leaf2,s*12+(i-1)*.6,3.7+i*.35,z+9);o.scale.y=1.15;}if(Math.round(z/28)%2===0){mesh(scene,new T.CylinderGeometry(.07,.1,6,8),dark,s*8.8,3,z);cube(scene,1.2,.13,.3,dark,s*8.4,6,z);}}}
 
 export function motorway(scene){const road=asphaltMaterial(4,850),white=mat(0xe5e4d9),rail=mat(0x9ca3a6,.35,.5),soil=mat(0x8d885e);cube(scene,16,.14,3400,road,-18,0,2600).castShadow=false;for(let z=920;z<4300;z+=24){cube(scene,.16,.02,10,white,-18,.09,z);cube(scene,.16,.02,24,white,-25.5,.09,z);cube(scene,.16,.02,24,white,-10.5,.09,z);for(const x of [-27,-9,9]){cube(scene,.15,.28,24,rail,x,.65,z);cube(scene,.15,.85,.15,rail,x,.42,z);}if(z%96===8){for(const x of [-65,65]){const hill=mesh(scene,new T.SphereGeometry(1,12,8),soil,x,-4,z);hill.scale.set(35,9+Math.abs(Math.sin(z))*8,48);}}} }
