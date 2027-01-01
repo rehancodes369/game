@@ -5,7 +5,7 @@ function getLoader(){return loaderPromise??=import('https://cdn.jsdelivr.net/npm
 function attachRealCar(model,sport){
  const url=sport?'./bmw_m4_gt3.glb':'./suzuki_alto_works_ha36s.glb';
  if(!assetCache.has(url))assetCache.set(url,getLoader().then(loader=>loader.loadAsync(url)).catch(e=>{assetCache.delete(url);throw e;}));
- assetCache.get(url).then(asset=>{
+ return assetCache.get(url).then(asset=>{
  const root=asset.scene.clone(true);root.rotation.y=sport?0:Math.PI;root.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(root),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
  const scale=(sport?4.65:3.6)/size.z;
@@ -14,7 +14,7 @@ function attachRealCar(model,sport){
  for(const o of model.g.children)if(o.isMesh||o.isGroup)o.visible=false;
  // Preserve the ground shadow plane.
  for(const o of model.g.children)if(o.isMesh&&o.material.transparent&&!o.material.depthWrite)o.visible=true;
- model.g.add(holder);model.real=holder;
+ model.g.add(holder);model.real=holder;model.g.visible=true;
  if(model.kit)model.kit.visible=false;
  }).catch(e=>{console.error('Car asset failed',url,e);const status=document.querySelector('#status');if(status){status.hidden=false;status.textContent='3D model failed to load: '+url;}});
 }
@@ -63,7 +63,7 @@ function coachwork(p,sport,paint,glass){
  skin([[edge(c,-1),edge(c,1)],[edge(d,-1),edge(d,1)]],glass);
 }
 
-export function car(p,sport){const g=new T.Group();p.add(g);contactShadow(g,sport?'sport':'local');const paint=paintMaterial(sport?0xdca32a:0xe5e8e9),glass=new T.MeshPhysicalMaterial({color:0x233a48,roughness:.15,metalness:.12,clearcoat:1,envMapIntensity:1.1}),rubber=mat(0x17191a,.96),chrome=mat(0xaeb7bf,.21,.82);const L=sport?2.15:1.8; coachwork(g,sport,paint,glass);const wheels=[];for(const x of [-.91,.91])for(const z of [-1.18,1.18]){const w=new T.Group();w.position.set(x,.34,z);g.add(w);const profile=[[-.145,.245],[-.151,.29],[-.13,.325],[-.09,.34],[.09,.34],[.13,.325],[.151,.29],[.145,.245],[-.145,.245]].map(([y,r])=>new T.Vector2(r,y));const tire=mesh(w,new T.LatheGeometry(profile,64),rubber,0,0,0);tire.rotation.z=Math.PI/2;const side=Math.sign(x);const alloy=mat(sport?0x555d65:0xaeb7bf,.24,.85),disc=mat(0x72777a,.38,.78);const ring=mesh(w,new T.TorusGeometry(.235,.014,12,64),alloy,side*.145,0,0);ring.rotation.y=Math.PI/2;const rotor=mesh(w,new T.CylinderGeometry(.195,.195,.035,48),disc,side*.07,0,0);rotor.rotation.z=Math.PI/2;const hub=mesh(w,new T.CylinderGeometry(.067,.067,.08,32),alloy,side*.12,0,0);hub.rotation.z=Math.PI/2;for(let i=0;i<10;i++){const a=i*Math.PI*2/10;const spoke=mesh(w,new T.BoxGeometry(.038,.17,.026),alloy,side*.13,Math.cos(a)*.143,Math.sin(a)*.143);spoke.rotation.x=a;}const caliper=mesh(w,new T.BoxGeometry(.055,.09,.12),mat(sport?0xc41d22:0x555555,.35,.3),side*.095,.13,.09);wheels.push(w);}for(const x of [-.61,.61]){cube(g,.45,.12,.09,mat(0xe52620,.25),x,.65,-L+.015);cube(g,.43,.11,.09,mat(0xf5f5dd,.2),x,.62,L-.015);const mirror=mesh(g,new T.SphereGeometry(.13,12,8),paint,x*1.65,1.02,.45);mirror.scale.set(1,.6,1.4);}cube(g,.48,.15,.06,mat(0xecece2),0,.45,-L);const model={g,wheels,paint};attachRealCar(model,sport);return model;}
+export function car(p,sport){const g=new T.Group();p.add(g);contactShadow(g,sport?'sport':'local');const paint=paintMaterial(sport?0xdca32a:0xe5e8e9),glass=new T.MeshPhysicalMaterial({color:0x233a48,roughness:.15,metalness:.12,clearcoat:1,envMapIntensity:1.1}),rubber=mat(0x17191a,.96),chrome=mat(0xaeb7bf,.21,.82);const L=sport?2.15:1.8; coachwork(g,sport,paint,glass);const wheels=[];for(const x of [-.91,.91])for(const z of [-1.18,1.18]){const w=new T.Group();w.position.set(x,.34,z);g.add(w);const profile=[[-.145,.245],[-.151,.29],[-.13,.325],[-.09,.34],[.09,.34],[.13,.325],[.151,.29],[.145,.245],[-.145,.245]].map(([y,r])=>new T.Vector2(r,y));const tire=mesh(w,new T.LatheGeometry(profile,64),rubber,0,0,0);tire.rotation.z=Math.PI/2;const side=Math.sign(x);const alloy=mat(sport?0x555d65:0xaeb7bf,.24,.85),disc=mat(0x72777a,.38,.78);const ring=mesh(w,new T.TorusGeometry(.235,.014,12,64),alloy,side*.145,0,0);ring.rotation.y=Math.PI/2;const rotor=mesh(w,new T.CylinderGeometry(.195,.195,.035,48),disc,side*.07,0,0);rotor.rotation.z=Math.PI/2;const hub=mesh(w,new T.CylinderGeometry(.067,.067,.08,32),alloy,side*.12,0,0);hub.rotation.z=Math.PI/2;for(let i=0;i<10;i++){const a=i*Math.PI*2/10;const spoke=mesh(w,new T.BoxGeometry(.038,.17,.026),alloy,side*.13,Math.cos(a)*.143,Math.sin(a)*.143);spoke.rotation.x=a;}const caliper=mesh(w,new T.BoxGeometry(.055,.09,.12),mat(sport?0xc41d22:0x555555,.35,.3),side*.095,.13,.09);wheels.push(w);}for(const x of [-.61,.61]){cube(g,.45,.12,.09,mat(0xe52620,.25),x,.65,-L+.015);cube(g,.43,.11,.09,mat(0xf5f5dd,.2),x,.62,L-.015);const mirror=mesh(g,new T.SphereGeometry(.13,12,8),paint,x*1.65,1.02,.45);mirror.scale.set(1,.6,1.4);}cube(g,.48,.15,.06,mat(0xecece2),0,.45,-L);const model={g,wheels,paint};g.visible=false;model.ready=attachRealCar(model,sport);return model;}
 
 export function applyBodyKit(model,sport,enabled){
  if(model.kit){model.g.remove(model.kit);model.kit.traverse(o=>{if(o.isMesh)o.geometry.dispose();});model.kit=null;}
