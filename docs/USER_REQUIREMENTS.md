@@ -12,3 +12,6 @@ Browser-based realistic 3D driving game. Preserve existing working features; do 
 Freebuff reported PBR ZIP 404, incomplete body kit selector, collision gaps, physics/audio improvements, asset provenance, and map fidelity. Verify each before changes. User wants agents to alternate without manual terminal use; use shared GitHub checkpoints.
 ## History limitations
 This summary reflects available project conversation history, not a complete verbatim archive. Repository history is authoritative for implementation. Ask user before major new gameplay decisions.
+
+## Approved 2027-01-02 expansion
+The owner wants a GTA-style Lahore driving world: realistic solid buildings and parking, DHA connected to Lake City by the real Ring Road (drivable either way), then additional destinations. Use OpenStreetMap or other licensed open data, not Google Maps. Use actual brands, locations and buildings where supported by evidence; distinguish estimated geometry/appearance. Owner authorized publishing updates and wants the completed build link.

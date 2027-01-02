@@ -21,7 +21,7 @@ function signAtlas(){
  const map=new T.CanvasTexture(sheet);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
  return new T.MeshBasicMaterial({map,side:T.DoubleSide});
 }
-export function district(scene){
+export function district(scene,colliders){
  const box=new T.BoxGeometry(),walls=new T.MeshStandardMaterial({roughness:.84});
  const glass=new T.MeshStandardMaterial({roughness:.19,metalness:.32,envMapIntensity:1.15});
  const lamps=new T.MeshStandardMaterial({roughness:.26,metalness:.15,emissive:0xffbc67});
@@ -33,6 +33,7 @@ export function district(scene){
    function part(x,y,d,w,h,l,tint,material=walls){
     if(!batches.has(material))batches.set(material,[]);
     batches.get(material).push([side*x,y,z+d,w,h,l,tint]);
+    if(y-h/2<1.15&&y+h/2>.48)colliders?.addBox(side*x,z+d,w,l);
    }
    function sign(d,id){
     const x=side*12.91,a=z+d-side*3.39,b=z+d+side*3.39;

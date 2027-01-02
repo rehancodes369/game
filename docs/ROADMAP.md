@@ -40,3 +40,9 @@ City and Y Block register visible trunks in separate spatial grids. Both cars st
 
 ## v0.9.3 — PBR texture downloads
 Moved the ambientCG Asphalt001 and Grass001 texture archives into public/ and added them to the local dev server, so the live site and npm start both serve them. public/art.mjs now finds the archives and replaces procedural asphalt and grass maps with the CC0 PBR maps. Provenance is recorded in ASSETS.md. No changes to controls, physics, routes or quality presets. Verified by tests and browser check.
+
+## v0.9.4 — Solid buildings and parking practice
+All rendered Y Block building footprints are solid, including concave outlines. The DHA-inspired route registers low-level building and wall geometry; motorway guardrails register solid barriers. Both cars sweep their rotated footprints against nearby obstacles and stop on impact; tree behavior is preserved. Low kerbs and open paved driveways remain passable. A fictional, optional precision parking bay near the Y Block spawn rewards stopping within its outline; free driving remains available. No new map claims are made by the parking exercise.
+
+## Next major milestone — DHA ⇄ Lake City
+User approved a single connected open world using open map data (not Google Maps), with a continuous Lahore Ring Road corridor between DHA and Lake City, real building and shop positions where verified, and realistic graphics. Build from OSM roads, junctions, building footprints and parks with documented data provenance, and streaming/chunking rather than loading an entire city at once. Add a driveable connection before detailed area passes; do not claim unverified façades/brands as exact reproductions. Preserve 60 FPS target and collision regression tests.
