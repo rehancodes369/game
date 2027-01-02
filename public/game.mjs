@@ -1,4 +1,4 @@
-import {makeMarket,marketMap} from './market.mjs?v=080';
+import {makeMarket,marketMap} from './market.mjs?v=081';
 import {spawnPoint,limit} from './yblock.mjs?v=080';
 import {asphaltMaterial} from './art.mjs?v=080';
 import {district} from './district.mjs?v=080';

@@ -20,3 +20,26 @@ test('Y Block start and first 12 metres follow a mapped road',()=>{
   })));
  }
 });
+
+import {signs} from '../public/signs.mjs';
+test('all signs stay inside a wall segment with an outward unit normal',()=>{
+ assert.equal(signs.length,22);
+ for(const {title,building,edge,x,z,nx,nz,width} of signs){
+  const p=buildings[building][1],a=p[edge],b=p[(edge+1)%p.length];
+  const dx=b[0]-a[0],dz=b[1]-a[1];
+  assert.ok(width>4 && Math.abs(Math.hypot(nx,nz)-1)<1e-8,title);
+  assert.ok(Math.abs(nx*dx+nz*dz)<1e-8,title);
+  assert.ok(Math.abs((x-a[0])*nx+(z-a[1])*nz)<1e-8,title);
+  for(const end of [a,b])assert.ok(Math.hypot(x-end[0],z-end[1])>=width/2+.29,title);
+  const qx=x+nx*.2,qz=z+nz*.2;
+  let inside=false;
+  for(let i=0;i<p.length;i++){
+   const [u,v]=p[i],[r,s]=p[(i+1)%p.length];
+   if((v>qz)!==(s>qz)&&qx<(r-u)*(qz-v)/(s-v)+u)inside=!inside;
+  }
+  assert.equal(inside,false,title);
+ }
+});
+test('adjacent food outlets each use a separate frontage',()=>{
+ assert.deepEqual(signs.slice(11,14).map(s=>s.building),[220,218,219]);
+});

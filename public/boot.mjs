@@ -7,7 +7,7 @@ function status(message){$('status').hidden=false;$('status').textContent=messag
 window.addEventListener('error',e=>status('Game error: '+e.message));window.addEventListener('unhandledrejection',e=>status('Game error: '+String(e.reason)));
 try{
  if(new URLSearchParams(location.search).get('mode')==='compat')throw new Error('Compatibility mode requested');
- await import('./game.mjs?v=080');
+ await import('./game.mjs?v=081');
 }catch(error){
  console.warn('3D startup unavailable:',error);
  status('3D unavailable. Starting compatibility mode…');
