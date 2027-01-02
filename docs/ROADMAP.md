@@ -15,3 +15,6 @@ Added original procedural contact decals at wheels, underbodies, tree bases and 
 
 ## M2 — v0.4.6
 Added selectable original procedural Alto-inspired and M4 GT3-inspired 3D body kits, with stock toggle and shared paint. No licensed OEM models. Compatibility renderer does not support kits. Browser visual checks pending.
+
+## M2 — v0.6.0
+Four lanes with worn paint, patched asphalt, directional arrows, amber studs and a flush hatched centre divider. City pavements have slab joints, striped kerbs and drains. Original procedural details use no external assets. Lane alignment updated for traffic and spawn. Kerbs are visual only. Hardware FPS remains unmeasured.
