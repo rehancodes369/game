@@ -28,3 +28,6 @@ Pilot map of Y Block, DHA Phase III. The new route uses OpenStreetMap geometry, 
 
 ## v0.8.1
 Replaced Y Block camera-facing labels with 22 fixed shop signs on exposed building edges. The HUD reports distance to the sign. Mini-map POIs retain their mapped coordinates. Checked the Hardy Buns row from multiple camera positions in software WebGL.
+
+## v0.9.0 — Y Block materials and street detail
+Original seeded canvas materials for paving, foliage and shop windows. Ground floor displays and upper blinds use a shared texture atlas with environment reflections and time-of-day emission. New mesh details include overhangs, window trim, potted shrubs and benches. Trees have fixed intersecting leaf planes and branch geometry. Sign anchors, OSM data, graphics settings and handling are unchanged. Interiors are visual textures, not enterable rooms. Tested in software WebGL with simplified lighting and fallback asphalt. Hardware frame rate unmeasured.
