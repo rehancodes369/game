@@ -1,3 +1,4 @@
+import {signs} from './signs.mjs?v=081';
 import * as T from 'three';
 import {roads,buildings,places,parks,limit,edges,trees} from './yblock.mjs?v=080';
 
@@ -135,7 +136,8 @@ export function makeMarket(group,asphalt){
   const block=new T.Mesh(geo,facade);block.receiveShadow=block.castShadow=true;group.add(block);
  }
  const nearest=document.getElementById('legend');
- const signs=places.map(([x,z,title,sx,sz],i)=>{
+ const trim=new T.MeshStandardMaterial({color:0x252a2c,roughness:.62});
+ const boards=signs.map(({title,x,z,nx,nz,width},i)=>{
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
   const c=canvas.getContext('2d');
   c.fillStyle=['#193944','#813f32','#634664','#235242'][i%4];c.fillRect(0,0,512,96);
@@ -143,16 +145,24 @@ export function makeMarket(group,asphalt){
   c.fillStyle='#fff7e4';c.font='bold 39px sans-serif';c.textAlign='center';
   c.fillText(title,256,60,484);
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
-  const sprite=new T.Sprite(new T.SpriteMaterial({map,toneMapped:false,depthWrite:false}));
-  sprite.position.set(sx,3.55,sz);sprite.scale.set(6.4,1.2,1);group.add(sprite);
-  return sprite;
+  const board=new T.Group();
+  board.position.set(x,3.15,z);
+  board.rotation.y=Math.atan2(nx,nz);
+  // Wall trim projects 13 cm. The casing meets the wall and its
+  // opaque printed face sits 5 mm beyond the casing to avoid flicker.
+  const casing=new T.Mesh(new T.BoxGeometry(width,1.04,.20),trim);
+  casing.position.z=.10;
+  const face=new T.Mesh(new T.PlaneGeometry(width-.08,.96),
+    new T.MeshBasicMaterial({map,toneMapped:false}));
+  face.position.z=.205;
+  board.add(casing,face);group.add(board);
+  return board;
  });
  return s=>{
   let closest=75,index=-1;
-  for(const [i,label] of signs.entries()){
-   const d=Math.hypot(label.position.x-s.x,label.position.z-s.z);
+  for(const [i,board] of boards.entries()){
+   const d=Math.hypot(board.position.x-s.x,board.position.z-s.z);
    if(d<closest){closest=d;index=i;}
-   label.visible=d<75;label.material.opacity=Math.min(1,(75-d)/18);
   }
   const text=index<0?'Y Block · OSM':places[index][2]+' · '+Math.round(closest)+' m';
   if(nearest.textContent!==text)nearest.textContent=text;

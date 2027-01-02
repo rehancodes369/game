@@ -25,3 +25,6 @@ DHA route now has original procedural villas and multi-storey commercial blocks.
 
 ## M2 — v0.8.0
 Pilot map of Y Block, DHA Phase III. The new route uses OpenStreetMap geometry, local fictional aliases and a moving minimap. The two legacy drives remain selectable. See YBLOCK.md for license, coverage and limitations.
+
+## v0.8.1
+Replaced Y Block camera-facing labels with 22 fixed shop signs on exposed building edges. The HUD reports distance to the sign. Mini-map POIs retain their mapped coordinates. Checked the Hardy Buns row from multiple camera positions in software WebGL.
