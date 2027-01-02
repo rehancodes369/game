@@ -18,3 +18,7 @@ Added selectable original procedural Alto-inspired and M4 GT3-inspired 3D body k
 
 ## M2 — v0.6.0
 Four lanes with worn paint, patched asphalt, directional arrows, amber studs and a flush hatched centre divider. City pavements have slab joints, striped kerbs and drains. Original procedural details use no external assets. Lane alignment updated for traffic and spawn. Kerbs are visual only. Hardware FPS remains unmeasured.
+
+
+## M2 — v0.7.0
+DHA route now has original procedural villas and multi-storey commercial blocks. Shop signs use a shared canvas atlas and fictional names. Instanced building parts are grouped by block. Selected windows light up at sunset and night. No interiors or building collisions. Software WebGL checks used fallback textures and simplified lighting. Hardware FPS unmeasured.
