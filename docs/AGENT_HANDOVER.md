@@ -1,5 +1,13 @@
-# Shared agent memory — 2027-01-02 (v0.9.4 collision checkpoint)
+# Shared agent memory — 2027-01-02 (v1.0.0 connected-world checkpoint)
 Read this file and AGENTS.md at the start of every session. GitHub is the shared source of truth, not either chat history.
+## Current checkpoint — connected corridor
+Agent: Dot. Branch: dot/dha-lake-city-100 (base 666bda6, merge PR #19). v0.9.4 CI/deploy passed and Pages version was verified.
+- v1.0.0 adds both continuous DHA–Ring Road–Lake City routes (~25 km each), map/arrival guidance, 3,094 additional building footprints with solid collisions, 3,328 road polylines/segments, 21 green polygons, 180 mapped points; original Y Block + 3 prior routes intact.
+- All 22 Y Block names match OSM records. Geofabrik source snapshot timestamp 2027-01-01T21:22:00Z; open-data provenance and reproduction instructions are in CORRIDOR.md.
+- Local npm test 31/31; Three.js geometry-construction check 753 meshes, ~537k triangles across all chunks, finite vertices, both spawn locations collision-free, route arrival logic confirmed. Cloud WebGL unavailable; headless Chromium binary absent and browser download blocked, so actual full drive, visual quality and device FPS are unverified. Pending CI and Pages deploy.
+- Next: manual game playtest on user GPU in both journey directions, then detail the Lake City and DHA facades, elevations/interchanges, traffic/parking, and verified landmarks. Do not expand unsupported map claims or overlap the other agent's integration files.
+- v0.9.4 and Freebuff checkpoints retained below.
+
 ## Current checkpoint — collision and parking
 Agent: Dot. Branch: dot/solid-buildings-094 (base 73cdefb, merge PR #18).
 - Added spatially indexed polygon and box collision to the existing trunk solver; Y Block uses real mapped footprints including concavities, legacy city registers low-level rendered walls/buildings, motorway registers guardrails.
