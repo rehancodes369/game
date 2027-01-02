@@ -31,3 +31,6 @@ Replaced Y Block camera-facing labels with 22 fixed shop signs on exposed buildi
 
 ## v0.9.0 — Y Block materials and street detail
 Original seeded canvas materials for paving, foliage and shop windows. Ground floor displays and upper blinds use a shared texture atlas with environment reflections and time-of-day emission. New mesh details include overhangs, window trim, potted shrubs and benches. Trees have fixed intersecting leaf planes and branch geometry. Sign anchors, OSM data, graphics settings and handling are unchanged. Interiors are visual textures, not enterable rooms. Tested in software WebGL with simplified lighting and fallback asphalt. Hardware frame rate unmeasured.
+
+## v0.9.1 — Sky and sunlight
+Original GLSL sky with two moving cloud layers, horizon haze, filtered solar and lunar discs, and stars. Day and sunset use a shared direction for the disc and directional shadows. The environment is captured in HDR once per time change, so reflected clouds stay still between changes. Removed failed HDR file requests. No changes to controls, routes or quality presets. Software WebGL checks used fallback road textures. Device FPS remains unmeasured.
