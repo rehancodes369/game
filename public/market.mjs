@@ -1,3 +1,4 @@
+import {paving,frontage,plantStreet,fixtures} from './streetscape.mjs?v=090';
 import {signs} from './signs.mjs?v=081';
 import * as T from 'three';
 import {roads,buildings,places,parks,limit,edges,trees} from './yblock.mjs?v=080';
@@ -26,8 +27,8 @@ export function marketMap(){
 }
 
 export function makeMarket(group,asphalt){
- const ground=new T.Mesh(new T.PlaneGeometry(limit*2+1000,limit*2+1000),new T.MeshStandardMaterial({color:0xa99f86}));
- ground.rotation.x=-Math.PI/2;ground.position.y=-.03;ground.receiveShadow=true;group.add(ground);
+ const ground=new T.Mesh(new T.PlaneGeometry(limit*2+1000,limit*2+1000),paving(0xd8d3c8,6,4));
+ ground.material.map.repeat.setScalar((limit*2+1000)/4);ground.rotation.x=-Math.PI/2;ground.position.y=-.03;ground.receiveShadow=true;group.add(ground);
  const street=[],green=[],paint=[];
  function ribbon(buffer,a,b,w,y,extra=0){
   const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
@@ -70,7 +71,7 @@ export function makeMarket(group,asphalt){
    curbs.push([a,.085,b,length/count,.21,.21,angle,j%2?0x393835:0xd9ae55]);
   }
  }
- surface(border,new T.MeshStandardMaterial({color:0xcac4b9}));
+ surface(border,paving(0xf3efdf,12,6));
  surface(white,new T.MeshStandardMaterial({color:0xe6dfcb}));
  function instances(geo,rows,shadow){
   const mesh=new T.InstancedMesh(geo,new T.MeshStandardMaterial({roughness:.85}),rows.length);
@@ -82,18 +83,11 @@ export function makeMarket(group,asphalt){
   mesh.receiveShadow=true;mesh.castShadow=shadow;group.add(mesh);
  }
  instances(new T.BoxGeometry(),curbs,false);
- const trunks=[],crowns=[];
- trees.forEach(([x,z],i)=>{
-  if(i%3===0)return;
-  const h=3.4+(i%7)*.34;
-  trunks.push([x,h*.4,z,.15,h*.8,.15,0,0x654433]);
-  for(let j=0;j<3;j++)crowns.push([x+.65*Math.sin(j*2+i),h-j*.36,z+.65*Math.cos(j*2+i),1.45,1.5,1.33,i+j,[0x517241,0x6b893f,0x3e6133][(i+j)%3]]);
- });
- instances(new T.CylinderGeometry(.65,1,1,7),trunks,true);
- instances(new T.IcosahedronGeometry(1,0),crowns,true);
+ plantStreet(group,trees);fixtures(signs,roads,instances);
+ const glazing=frontage(),details=[],footings=[];
  // Bake facade strips and roofs in spatial batches to cull distant blocks.
  const groups=new Map(),shade=new T.Color();
- for(const [height,p] of buildings){
+ for(const [buildingIndex,[height,p]] of buildings.entries()){
   const key=Math.floor(p[0][0]/120)+','+Math.floor(p[0][1]/120);
   if(!groups.has(key))groups.set(key,{pos:[],rgb:[]});
   const {pos,rgb}=groups.get(key);
@@ -111,23 +105,49 @@ export function makeMarket(group,asphalt){
     const a=point(l,b,off),c=point(r,b,off),d=point(r,t,off),e=point(l,t,off);
     emit(col,a,c,d,a,d,e);
    }
+   const variant=Math.abs(Math.floor(p[0][0]*7+p[0][1]*3))%4;
+   const frame=[0x342922,0x34414a,0x443731,0x252a2c][variant];
+   const angle=Math.atan2(dz,dx);
+   function beam(t,y,k,w,h,depth,color){
+    const [px,,pz]=point(t,y,k);details.push([px,y,pz,w,h,depth,angle,color]);
+   }
    rect(0,L,-.12,height,0,tint);
+   if(L>2){
+    const A=point(0,.038,0),B=point(L,.038,0),C=point(L,.038,.87),D=point(0,.038,.87);
+    footings.push(...A,...B,...C,...A,...C,...D);
+   }
    rect(0,L,0,.29,.04,0x74695e);
    rect(0,L,height-.24,height,.065,0xf7ebda);
    if(height>7)rect(0,L,2.75,3.31,.13,[0x415963,0x814633,0x386254,0x5e4844][Math.abs(Math.floor(x))%4]);
    if(L<3)return;
-   const count=Math.max(1,Math.round(L/3.9)),w=L/count;
+   const count=Math.max(1,Math.round(L/(variant===2?4.8:3.95))),w=L/count;
+   beam(L/2,height-.13,.12,L,.25,.42,0xeaddca);
+   if(L>6)beam(L/2,2.58,.44,L,.11,.95,frame);
    for(let y=0;y+3<=height;y+=3.3){
-    if(y>0||height<=7)rect(0,L,y+2.78,y+3,.075,0xf5eddd);
+    const shop=signs.some(s=>s.building===buildingIndex&&s.edge===i);
+    const inset=y===0?.14:[.25,.5,.21,.36][variant];
+    if(y>0)beam(L/2,y+2.78,.13,L,.14,.35,0xf1eadd);
     for(let j=0;j<count;j++){
-     const a=j*w+.35,b=(j+1)*w-.35;
-     rect(a,b,y+(y===0&&j===0?.08:.78),y+2.54,.052,0x344956);
-     rect(a,b,y+2.08,y+2.42,.08,0x70909b);
-     rect(a+w*.35,a+w*.35+.08,y+.78,y+2.54,.092,0xc8c4bb);
+     const a=j*w+inset,b=(j+1)*w-inset;
+     const bot=y===0?.08:y+(variant===2?.22:.59),top=y+2.51;
+     rect(a-.075,b+.075,bot-.06,top+.06,.04,frame);
+     glazing.pane(key,(y===0&&(shop||variant===2)?0:4)+(variant+j+Math.round(y))%4,
+      point(a,bot,.085),point(b,bot,.085),point(b,top,.085),point(a,top,.085),area>0);
+     if(y>0){
+      rect(a-.13,b+.13,bot-.17,bot-.06,.055,0x9f9383);
+      if(variant===1||variant===3)beam(a-.16,y+1.56,.137,.24,3.16,.36,variant===1?0x764836:0xd2c7b2);
+     }
     }
    }
   });
  }
+ glazing.build(group);
+ instances(new T.BoxGeometry(),details,true);
+ const shadow=new T.BufferGeometry(),opacity=[];
+ for(let i=0;i<footings.length/3;i++)opacity.push(0,0,0,[0,1,3].includes(i%6)?.46:0);
+ shadow.setAttribute('position',new T.Float32BufferAttribute(footings,3));
+ shadow.setAttribute('color',new T.Float32BufferAttribute(opacity,4));
+ group.add(new T.Mesh(shadow,new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide})));
  const facade=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide});
  for(const {pos,rgb} of groups.values()){
   const geo=new T.BufferGeometry();
@@ -155,10 +175,15 @@ export function makeMarket(group,asphalt){
   const face=new T.Mesh(new T.PlaneGeometry(width-.08,.96),
     new T.MeshBasicMaterial({map,toneMapped:false}));
   face.position.z=.205;
-  board.add(casing,face);group.add(board);
+  map.anisotropy=8;
+  const awning=new T.Mesh(new T.BoxGeometry(width+.16,.105,1.16),trim);
+  awning.position.set(0,-.65,.61);
+  const strip=new T.Mesh(new T.BoxGeometry(width-.2,.035,.046),new T.MeshBasicMaterial({color:0xffdea5}));
+  strip.position.set(0,-.71,1.09);
+  board.add(casing,face,awning,strip);group.add(board);
   return board;
  });
- return s=>{
+ const update=s=>{
   let closest=75,index=-1;
   for(const [i,board] of boards.entries()){
    const d=Math.hypot(board.position.x-s.x,board.position.z-s.z);
@@ -167,4 +192,6 @@ export function makeMarket(group,asphalt){
   const text=index<0?'Y Block · OSM':places[index][2]+' · '+Math.round(closest)+' m';
   if(nearest.textContent!==text)nearest.textContent=text;
  };
+ update.time=mode=>{glazing.glass.emissiveIntensity=mode==='night'?1.48:mode==='sunset'?.76:.16;};
+ return update;
 }
