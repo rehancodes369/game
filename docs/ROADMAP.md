@@ -22,3 +22,6 @@ Four lanes with worn paint, patched asphalt, directional arrows, amber studs and
 
 ## M2 — v0.7.0
 DHA route now has original procedural villas and multi-storey commercial blocks. Shop signs use a shared canvas atlas and fictional names. Instanced building parts are grouped by block. Selected windows light up at sunset and night. No interiors or building collisions. Software WebGL checks used fallback textures and simplified lighting. Hardware FPS unmeasured.
+
+## M2 — v0.8.0
+Pilot map of Y Block, DHA Phase III. The new route uses OpenStreetMap geometry, local fictional aliases and a moving minimap. The two legacy drives remain selectable. See YBLOCK.md for license, coverage and limitations.
