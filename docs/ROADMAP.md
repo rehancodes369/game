@@ -37,3 +37,6 @@ Original GLSL sky with two moving cloud layers, horizon haze, filtered solar and
 
 ## v0.9.2 — Tree collisions
 City and Y Block register visible trunks in separate spatial grids. Both cars stop on impact and can back away. Canopies remain passable. Body dimensions are approximate and shared between stock and custom kits.
+
+## v0.9.3 — PBR texture downloads
+Moved the ambientCG Asphalt001 and Grass001 texture archives into public/ and added them to the local dev server, so the live site and npm start both serve them. public/art.mjs now finds the archives and replaces procedural asphalt and grass maps with the CC0 PBR maps. Provenance is recorded in ASSETS.md. No changes to controls, physics, routes or quality presets. Verified by tests and browser check.
