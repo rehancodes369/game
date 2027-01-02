@@ -88,7 +88,7 @@ function textured(kind,u,v,strength,roughness,tint=0xffffff){
   if(kind==='asphalt'||kind==='grass')pbr(kind).then(maps=>{for(const [key,source] of Object.entries(maps)){const t=source.clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(u,v);t.anisotropy=4;t.colorSpace=key==='map'?T.SRGBColorSpace:T.NoColorSpace;t.needsUpdate=true;m[key]?.dispose();m[key]=t;}m.roughness=1;m.normalScale.setScalar(kind==='grass'?.55:.45);m.needsUpdate=true;}).catch(e=>console.warn('PBR fallback',kind,e));
   return m;
 }
-function asphaltMaterial(rx,ry){return textured('asphalt',rx*2,ry*2,.34,.88);}
+export function asphaltMaterial(rx,ry){return textured('asphalt',rx*2,ry*2,.34,.88);}
 // Layered irregular crowns, with deterministic geometry shared across trees.
 const foliageGeo=new T.IcosahedronGeometry(1.0,2);
 const fp=foliageGeo.attributes.position;
