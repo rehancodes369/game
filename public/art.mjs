@@ -182,9 +182,10 @@ function sidewalks(scene,concrete){
  }
 }
 
-export function world(scene){const asphalt=asphaltMaterial(4,1500);const grass=textured('grass',500,1500,1.4,.95),curb=textured('concrete',2,18,.68,.84),dark=mat(0x34444b),wood=mat(0x705039),leaf=mat(0x476a36),leaf2=mat(0x6c863d);cube(scene,2000,.2,6000,grass,0,-.2,1500).castShadow=false;cube(scene,16,.12,6000,asphalt,0,0,1500).castShadow=false;roadLayer(scene,0,.06,-1500,6000);sidewalks(scene,curb);for(let z=-240;z<900;z+=28)for(const s of [-1,1]){const x=s*22;
+export function world(scene,colliders){const asphalt=asphaltMaterial(4,1500);const grass=textured('grass',500,1500,1.4,.95),curb=textured('concrete',2,18,.68,.84),dark=mat(0x34444b),wood=mat(0x705039),leaf=mat(0x476a36),leaf2=mat(0x6c863d);cube(scene,2000,.2,6000,grass,0,-.2,1500).castShadow=false;cube(scene,16,.12,6000,asphalt,0,0,1500).castShadow=false;roadLayer(scene,0,.06,-1500,6000);sidewalks(scene,curb);for(let z=-240;z<900;z+=28)for(const s of [-1,1]){const x=s*22;
  contactShadow(scene,'wall',x,z);
  contactShadow(scene,'tree',s*12,z+12);
+ colliders?.add(s*12,z+12,.22);
  roadsideTree(scene,s*12,z+12,wood,leaf,leaf2);if(Math.round(z/28)%2===0){mesh(scene,new T.CylinderGeometry(.07,.1,6,8),dark,s*8.8,3,z);cube(scene,1.2,.13,.3,dark,s*8.4,6,z);}}}
 
 export function motorway(scene){const road=asphaltMaterial(4,850),white=mat(0xe5e4d9),rail=mat(0x9ca3a6,.35,.5),soil=textured('grass',12,12,.28,.95,0xb3ad88);cube(scene,16,.14,3400,road,-18,0,2600).castShadow=false;roadLayer(scene,-18,.07,900,3400);for(let z=920;z<4300;z+=24){for(const x of [-27,-9,9]){cube(scene,.10,.13,.04,white,x,.84,z);cube(scene,.15,.28,24,rail,x,.65,z);cube(scene,.15,.85,.15,rail,x,.42,z);}if(z%96===8){for(const x of [-82,65]){const hill=mesh(scene,new T.SphereGeometry(1,40,24),soil,x,-4,z);hill.scale.set(48,9+Math.abs(Math.sin(z))*8,65);}}} }

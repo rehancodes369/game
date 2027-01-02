@@ -1,4 +1,4 @@
-import {paving,frontage,plantStreet,fixtures} from './streetscape.mjs?v=090';
+import {paving,frontage,plantStreet,fixtures} from './streetscape.mjs?v=092';
 import {signs} from './signs.mjs?v=081';
 import * as T from 'three';
 import {roads,buildings,places,parks,limit,edges,trees} from './yblock.mjs?v=080';
@@ -26,7 +26,7 @@ export function marketMap(){
  };
 }
 
-export function makeMarket(group,asphalt){
+export function makeMarket(group,asphalt,colliders){
  const ground=new T.Mesh(new T.PlaneGeometry(limit*2+1000,limit*2+1000),paving(0xd8d3c8,6,4));
  ground.material.map.repeat.setScalar((limit*2+1000)/4);ground.rotation.x=-Math.PI/2;ground.position.y=-.03;ground.receiveShadow=true;group.add(ground);
  const street=[],green=[],paint=[];
@@ -83,7 +83,7 @@ export function makeMarket(group,asphalt){
   mesh.receiveShadow=true;mesh.castShadow=shadow;group.add(mesh);
  }
  instances(new T.BoxGeometry(),curbs,false);
- plantStreet(group,trees);fixtures(signs,roads,instances);
+ plantStreet(group,trees,colliders);fixtures(signs,roads,instances);
  const glazing=frontage(),details=[],footings=[];
  // Bake facade strips and roofs in spatial batches to cull distant blocks.
  const groups=new Map(),shade=new T.Color();

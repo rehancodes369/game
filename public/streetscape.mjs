@@ -113,7 +113,7 @@ export function frontage(){
  return {pane,build,glass};
 }
 
-export function plantStreet(group,trees){
+export function plantStreet(group,trees,colliders){
  const rand=randomSequence(209),leaf=texture(512,512,(c,r)=>{
   for(let i=0;i<75;i++){
    const a=r()*Math.PI*2,rad=178*Math.sqrt(r()),x=256+rad*Math.cos(a),y=256+rad*Math.sin(a);
@@ -141,6 +141,7 @@ export function plantStreet(group,trees){
  trees.forEach(([x,z],i)=>{
   if(i%3===0)return;
   const h=3.5+rand()*2.2;
+  colliders?.add(x,z,.17);
   place(trunks,x,h*.4,z,.17,h*.8,.17,0,0,0);
   place(contacts,x,.042,z,4,4,1,-Math.PI/2,0,0);
   for(let j=0;j<4;j++){

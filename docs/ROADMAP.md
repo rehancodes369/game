@@ -34,3 +34,6 @@ Original seeded canvas materials for paving, foliage and shop windows. Ground fl
 
 ## v0.9.1 — Sky and sunlight
 Original GLSL sky with two moving cloud layers, horizon haze, filtered solar and lunar discs, and stars. Day and sunset use a shared direction for the disc and directional shadows. The environment is captured in HDR once per time change, so reflected clouds stay still between changes. Removed failed HDR file requests. No changes to controls, routes or quality presets. Software WebGL checks used fallback road textures. Device FPS remains unmeasured.
+
+## v0.9.2 — Tree collisions
+City and Y Block register visible trunks in separate spatial grids. Both cars stop on impact and can back away. Canopies remain passable. Body dimensions are approximate and shared between stock and custom kits.
