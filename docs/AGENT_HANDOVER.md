@@ -1,5 +1,13 @@
-# Shared agent memory — 2027-01-02 (Freebuff checkpoint, v0.9.3)
+# Shared agent memory — 2027-01-02 (v0.9.4 collision checkpoint)
 Read this file and AGENTS.md at the start of every session. GitHub is the shared source of truth, not either chat history.
+## Current checkpoint — collision and parking
+Agent: Dot. Branch: dot/solid-buildings-094 (base 73cdefb, merge PR #18).
+- Added spatially indexed polygon and box collision to the existing trunk solver; Y Block uses real mapped footprints including concavities, legacy city registers low-level rendered walls/buildings, motorway registers guardrails.
+- Added an optional fictional parking practice bay near Y Block spawn; no map data changed. Both cars must fit and stop for one second, forward or reverse.
+- npm test: 28/28 passed locally; node syntax checks passed. Cloud browser lacks WebGL so physical GPU driving/visual verification unavailable. Pending CI and Pages deploy.
+- Next approved task: build continuous DHA–Ring Road–Lake City drive using open map data only (no Google Maps). Preserve existing routes; actual named sites only where evidenced; document approximations. See USER_REQUIREMENTS.md and ROADMAP.md. Do not overlap shared integration files with a parallel agent.
+- Prior Freebuff PBR checkpoint retained below for reference.
+
 ## Current checkpoint
 Date: 2027-01-02. Agent: Freebuff desktop. Checkpoint branch: docs/handover-093 (base commit 23fed89 on main, merge of PR #17).
 ## Completed this session

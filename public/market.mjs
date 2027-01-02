@@ -88,6 +88,7 @@ export function makeMarket(group,asphalt,colliders){
  // Bake facade strips and roofs in spatial batches to cull distant blocks.
  const groups=new Map(),shade=new T.Color();
  for(const [buildingIndex,[height,p]] of buildings.entries()){
+  colliders?.addPolygon(p);
   const key=Math.floor(p[0][0]/120)+','+Math.floor(p[0][1]/120);
   if(!groups.has(key))groups.set(key,{pos:[],rgb:[]});
   const {pos,rgb}=groups.get(key);
