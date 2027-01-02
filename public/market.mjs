@@ -1,7 +1,7 @@
-import {paving,frontage,plantStreet,fixtures} from './streetscape.mjs?v=092';
-import {signs} from './signs.mjs?v=081';
+import {paving,frontage,plantStreet,fixtures} from './streetscape.mjs?v=100';
+import {signs} from './signs.mjs?v=100';
 import * as T from 'three';
-import {roads,buildings,places,parks,limit,edges,trees} from './yblock.mjs?v=080';
+import {roads,buildings,places,parks,limit,edges,trees} from './yblock.mjs?v=100';
 
 // Local metres, east +X and south +Z. North stays up on the HUD.
 export function marketMap(){

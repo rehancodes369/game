@@ -1,11 +1,11 @@
-import {buildings,places} from './yblock.mjs?v=080';
+import {buildings,places} from './yblock.mjs?v=100';
 
 // Exposed facade bays for this OSM snapshot. A POI can lie inside a
 // shop or in the car park. Keep its map coordinates separate from the sign.
 const bays=[
  [20,0,1/6],[212,3],[103,3],[154,2],[0,17],[32,0,.75],
  [306,3],[427,2,.25],[384,0],[306,0],[108,3],
- [220,1],[218,1],[219,1], // Hardy Buns, Dohyo Sushi, Mandarin Wok
+ [220,1],[218,1],[219,1], // Hardee’s, Sumo, Mandarin Kitchen
  [213,1],[156,0],[149,0],[110,0],[103,0,.25],[115,0],[17,0,5/6],[20,0,5/6]
 ];
 export const signs=places.map(([, ,title],index)=>{
