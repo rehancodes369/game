@@ -1,5 +1,13 @@
-# Shared agent memory — 2027-01-02 (v1.0.0 connected-world checkpoint)
+# Shared agent memory — 2027-01-02 (v1.0.1 navigation and performance checkpoint)
 Read this file and AGENTS.md at the start of every session. GitHub is the shared source of truth, not either chat history.
+## Current checkpoint — navigation & FPS
+Agent: Dot. Branch dot/navigation-fps-101, base 7436e07 (PR #21).
+- Previous v1.0.0 deployment verified at https://rehancodes369.github.io/game/?v=100-7436e07; latest deployment receipt is PR #21.
+- v1.0.1 adds actual current-road lookup, mapped sector/near-area labels, local/overview map toggle (M), turns and off-route rejoin guidance. Map data and directed routes unchanged.
+- Adaptive FPS toggle, fixed fractional DPR resize churn, safe geometry-distance culling and distant flat-window LOD/shadow separation. Physics, collision geometry, assets and original quality presets preserved.
+- Local 37/37 tests passed, including navigation and adaptive hysteresis, collision regressions and route clearance. Three.js geometry/canvas smoke at DHA, Ring Road and Lake City succeeded; DHA visible corridor triangles 297,460→85,108 and shadow-casting triangles 258,560→23,684 before frustum culling. No actual device FPS claim. Pending CI and Pages deploy.
+- Next: user GPU test on both routes with Adaptive FPS on/off and the same graphics preset. Do not overwrite map and physics changes or infer device benchmarks.
+
 ## Current checkpoint — connected corridor
 Agent: Dot. Branch: dot/dha-lake-city-100 (base 666bda6, merge PR #19). v0.9.4 CI/deploy passed and Pages version was verified.
 - v1.0.0 adds both continuous DHA–Ring Road–Lake City routes (~25 km each), map/arrival guidance, 3,094 additional building footprints with solid collisions, 3,328 road polylines/segments, 21 green polygons, 180 mapped points; original Y Block + 3 prior routes intact.
